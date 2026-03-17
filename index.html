@@ -1,0 +1,795 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Balaganesh & Gopika Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;900&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --deep-green: #0d3b2e;
+    --forest: #1a5240;
+    --gold: #c9a84c;
+    --gold-light: #e8c96b;
+    --gold-shine: #f5e09a;
+    --cream: #fdf6e3;
+    --white: #ffffff;
+    --teal: #2d7a65;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--deep-green);
+  }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: radial-gradient(ellipse at 20% 0%, #1e5e45 0%, #0d3b2e 40%, #081f18 100%);
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ===== ANIMATED BACKGROUND ===== */
+  .bg-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(201,168,76,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 10% 80%, rgba(45,122,101,0.12) 0%, transparent 35%),
+      radial-gradient(circle at 50% 50%, rgba(13,59,46,0.3) 0%, transparent 70%);
+  }
+
+  .particles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-particle linear infinite;
+  }
+
+  @keyframes float-particle {
+    0% { opacity: 0; transform: translateY(100vh) scale(0); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+  }
+
+  /* ===== MAIN WRAPPER ===== */
+  .invitation-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 0 0 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== ORNATE BORDER FRAME ===== */
+  .outer-frame {
+    width: 100%;
+    position: relative;
+    padding: 6px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 25%, var(--gold) 50%, var(--gold-shine) 75%, var(--gold) 100%);
+    min-height: 100vh;
+  }
+
+  .inner-frame {
+    background: linear-gradient(170deg, #0f4535 0%, #0a2e21 30%, #071e16 60%, #0d3b2e 100%);
+    min-height: calc(100vh - 12px);
+    position: relative;
+    padding: 0 0 30px 0;
+    overflow: hidden;
+  }
+
+  /* corner ornaments */
+  .corner {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    opacity: 0.7;
+    z-index: 10;
+  }
+  .corner svg { width: 100%; height: 100%; }
+  .corner-tl { top: 8px; left: 8px; }
+  .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+  .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+  .corner-br { bottom: 8px; right: 8px; transform: scale(-1,-1); }
+
+  /* ===== PEACOCK FEATHERS SVG ===== */
+  .peacock-top-right {
+    position: absolute;
+    top: -10px;
+    right: -15px;
+    width: 160px;
+    height: 220px;
+    opacity: 0.9;
+    z-index: 5;
+    animation: sway 6s ease-in-out infinite;
+  }
+
+  .peacock-bottom-left {
+    position: absolute;
+    bottom: 60px;
+    left: -20px;
+    width: 140px;
+    height: 200px;
+    opacity: 0.85;
+    z-index: 5;
+    animation: sway 7s ease-in-out infinite reverse;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+  }
+
+  /* ===== HEADER ===== */
+  .header-section {
+    text-align: center;
+    padding: 50px 30px 20px;
+    position: relative;
+    z-index: 6;
+  }
+
+  .together-text {
+    font-family: 'Dancing Script', cursive;
+    color: var(--gold-light);
+    font-size: clamp(14px, 4vw, 18px);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fadeInDown 1s ease 0.3s forwards;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  /* ===== NAMES ===== */
+  .groom-name {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(30px, 9vw, 48px);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.6s forwards;
+    position: relative;
+    display: inline-block;
+  }
+
+  .groom-name span {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-shine) 40%, var(--gold-light) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(201,168,76,0.4));
+  }
+
+  .weds-text {
+    font-family: 'Dancing Script', cursive;
+    color: var(--cream);
+    font-size: clamp(20px, 6vw, 30px);
+    display: block;
+    margin: 10px 0;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.9s forwards;
+  }
+
+  .bride-name {
+    font-family: 'Cinzel', serif;
+    font-weight: 900;
+    font-size: clamp(30px, 9vw, 48px);
+    letter-spacing: 0.08em;
+    line-height: 1;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1.1s forwards;
+  }
+
+  .bride-name span {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-shine) 40%, var(--gold-light) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 2px 8px rgba(201,168,76,0.4));
+  }
+
+  /* ===== DIVIDER ===== */
+  .gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px auto;
+    width: 85%;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.3s forwards;
+  }
+
+  .gold-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .gold-divider .diamond {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ===== INVITE TEXT ===== */
+  .invite-text {
+    text-align: center;
+    padding: 5px 30px 25px;
+    position: relative;
+    z-index: 6;
+  }
+
+  .invite-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 4.5vw, 22px);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.7;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+  }
+
+  /* ===== DATE CARD ===== */
+  .date-section {
+    margin: 10px 25px 25px;
+    position: relative;
+    z-index: 6;
+    opacity: 0;
+    animation: scaleIn 0.8s ease 1.7s forwards;
+  }
+
+  .date-card {
+    border: 1.5px solid rgba(201,168,76,0.6);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    overflow: hidden;
+    position: relative;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(4px);
+  }
+
+  .date-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 50%, rgba(201,168,76,0.05) 100%);
+    pointer-events: none;
+  }
+
+  .date-col {
+    padding: 20px 16px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .date-col:first-child {
+    border-right: 1px solid rgba(201,168,76,0.4);
+  }
+
+  .date-col:last-child {
+    border-left: 1px solid rgba(201,168,76,0.4);
+  }
+
+  .day-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 4.5vw, 20px);
+    color: var(--cream);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: lowercase;
+  }
+
+  .time-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(12px, 3.5vw, 16px);
+    color: var(--gold-light);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .date-number {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 12vw, 60px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(201,168,76,0.4);
+    padding: 15px 20px;
+  }
+
+  .month-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 4vw, 18px);
+    color: var(--cream);
+    letter-spacing: 0.15em;
+  }
+
+  .year-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 4.5vw, 20px);
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  /* ===== VENUE ===== */
+  .venue-section {
+    text-align: center;
+    padding: 5px 30px 20px;
+    position: relative;
+    z-index: 6;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 2s forwards;
+  }
+
+  .venue-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(14px, 4vw, 17px);
+    color: var(--gold-light);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .venue-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 5.5vw, 26px);
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+  }
+
+  .venue-place {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(15px, 4.2vw, 19px);
+    color: var(--cream);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    font-style: italic;
+  }
+
+  /* ===== WELCOME BAND ===== */
+  .welcome-band {
+    margin: 10px 25px;
+    padding: 14px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.4);
+    border-bottom: 1px solid rgba(201,168,76,0.4);
+    position: relative;
+    z-index: 6;
+    opacity: 0;
+    animation: fadeIn 0.8s ease 2.2s forwards;
+  }
+
+  .welcome-main {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(13px, 4vw, 17px);
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .welcome-sub {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(11px, 3.2vw, 14px);
+    color: var(--gold-light);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* ===== BLESSINGS ===== */
+  .blessings-section {
+    text-align: center;
+    padding: 20px 35px 15px;
+    position: relative;
+    z-index: 6;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 2.4s forwards;
+  }
+
+  .blessings-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(17px, 5vw, 24px);
+    color: var(--cream);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .with-love {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(18px, 5.5vw, 26px);
+    color: var(--gold-light);
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* ===== SIGNATURE ===== */
+  .signature-section {
+    text-align: center;
+    padding: 5px 30px 15px;
+    position: relative;
+    z-index: 6;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease 2.6s forwards;
+  }
+
+  .signature-names {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(28px, 8.5vw, 44px);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-shine) 50%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+    filter: drop-shadow(0 2px 6px rgba(201,168,76,0.3));
+  }
+
+  /* ===== GLOWING OM / MANDALA ===== */
+  .mandala-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 1;
+    animation: spin 60s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* gold shimmer on names */
+  .groom-name span, .bride-name span, .signature-names {
+    background-size: 200% 100%;
+    animation: gold-shimmer 4s ease infinite;
+  }
+
+  @keyframes gold-shimmer {
+    0%, 100% { background-position: 0% center; }
+    50% { background-position: 100% center; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 360px) {
+    .date-number { font-size: 34px; }
+    .groom-name span, .bride-name span { font-size: 26px; }
+  }
+
+  @media (min-width: 600px) {
+    .invitation-wrapper { max-width: 520px; }
+    .inner-frame { padding-bottom: 40px; }
+  }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ===== SPARKLE ===== */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    z-index: 20;
+    animation: sparkle-anim 1.5s ease forwards;
+  }
+  @keyframes sparkle-anim {
+    0% { opacity: 1; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(180deg); }
+    100% { opacity: 0; transform: scale(0.5) rotate(360deg); }
+  }
+
+  /* Lotus decoration */
+  .lotus-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.4s forwards;
+  }
+  .lotus-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+  .lotus-dot.large {
+    width: 8px;
+    height: 8px;
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-overlay">
+  <div class="particles" id="particles"></div>
+</div>
+
+<div class="invitation-wrapper">
+  <div class="outer-frame">
+    <div class="inner-frame">
+
+      <!-- Mandala background -->
+      <svg class="mandala-center" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="90" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="100" cy="100" r="75" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="100" cy="100" r="60" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="100" cy="100" r="45" stroke="#c9a84c" stroke-width="0.5"/>
+        <circle cx="100" cy="100" r="30" stroke="#c9a84c" stroke-width="0.5"/>
+        <line x1="100" y1="10" x2="100" y2="190" stroke="#c9a84c" stroke-width="0.5"/>
+        <line x1="10" y1="100" x2="190" y2="100" stroke="#c9a84c" stroke-width="0.5"/>
+        <line x1="27" y1="27" x2="173" y2="173" stroke="#c9a84c" stroke-width="0.5"/>
+        <line x1="173" y1="27" x2="27" y2="173" stroke="#c9a84c" stroke-width="0.5"/>
+        <line x1="10" y1="63" x2="190" y2="137" stroke="#c9a84c" stroke-width="0.3"/>
+        <line x1="63" y1="10" x2="137" y2="190" stroke="#c9a84c" stroke-width="0.3"/>
+        <line x1="190" y1="63" x2="10" y2="137" stroke="#c9a84c" stroke-width="0.3"/>
+        <line x1="137" y1="10" x2="63" y2="190" stroke="#c9a84c" stroke-width="0.3"/>
+        <polygon points="100,15 115,90 190,100 115,110 100,185 85,110 10,100 85,90" stroke="#c9a84c" stroke-width="0.5" fill="none"/>
+      </svg>
+
+      <!-- Corner ornaments -->
+      <div class="corner corner-tl">
+        <svg viewBox="0 0 60 60" fill="none"><path d="M5 5 Q5 30 30 55" stroke="#c9a84c" stroke-width="1.5" fill="none"/><path d="M5 5 Q30 5 55 30" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="3" fill="#c9a84c"/><path d="M15 5 Q15 20 30 35" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/><path d="M5 15 Q20 15 35 30" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/></svg>
+      </div>
+      <div class="corner corner-tr">
+        <svg viewBox="0 0 60 60" fill="none"><path d="M5 5 Q5 30 30 55" stroke="#c9a84c" stroke-width="1.5" fill="none"/><path d="M5 5 Q30 5 55 30" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="3" fill="#c9a84c"/><path d="M15 5 Q15 20 30 35" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/><path d="M5 15 Q20 15 35 30" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/></svg>
+      </div>
+      <div class="corner corner-bl">
+        <svg viewBox="0 0 60 60" fill="none"><path d="M5 5 Q5 30 30 55" stroke="#c9a84c" stroke-width="1.5" fill="none"/><path d="M5 5 Q30 5 55 30" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="3" fill="#c9a84c"/><path d="M15 5 Q15 20 30 35" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/><path d="M5 15 Q20 15 35 30" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/></svg>
+      </div>
+      <div class="corner corner-br">
+        <svg viewBox="0 0 60 60" fill="none"><path d="M5 5 Q5 30 30 55" stroke="#c9a84c" stroke-width="1.5" fill="none"/><path d="M5 5 Q30 5 55 30" stroke="#c9a84c" stroke-width="1.5" fill="none"/><circle cx="5" cy="5" r="3" fill="#c9a84c"/><path d="M15 5 Q15 20 30 35" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/><path d="M5 15 Q20 15 35 30" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/></svg>
+      </div>
+
+      <!-- Peacock feather top-right -->
+      <svg class="peacock-top-right" viewBox="0 0 160 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Main stem -->
+        <path d="M140 0 Q120 40 100 80 Q80 120 70 160 Q60 190 55 220" stroke="#2d6e4e" stroke-width="3" fill="none"/>
+        <!-- Barbs -->
+        <path d="M125 20 Q100 15 80 35 Q60 55 50 80" stroke="#1a5e3e" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <path d="M115 35 Q88 32 68 52 Q48 72 40 98" stroke="#1a5e3e" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <path d="M108 52 Q80 50 62 72 Q44 94 38 122" stroke="#2d7a55" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <path d="M100 70 Q74 70 58 94 Q42 118 38 148" stroke="#2d7a55" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <path d="M92 90 Q68 92 54 116 Q40 140 38 170" stroke="#3d8a65" stroke-width="1.2" fill="none" opacity="0.6"/>
+        <!-- Eye -->
+        <ellipse cx="70" cy="55" rx="22" ry="28" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity="0.9"/>
+        <ellipse cx="70" cy="55" rx="16" ry="20" fill="none" stroke="#1a3a8a" stroke-width="2" opacity="0.8"/>
+        <ellipse cx="70" cy="55" rx="10" ry="13" fill="#0a1f5a" opacity="0.9"/>
+        <ellipse cx="70" cy="55" rx="6" ry="8" fill="#1a2d8a"/>
+        <ellipse cx="70" cy="55" rx="3" ry="4" fill="#0d1a4a"/>
+        <circle cx="70" cy="55" r="2" fill="#2244aa" opacity="0.7"/>
+        <!-- iridescent sheen -->
+        <ellipse cx="70" cy="55" rx="22" ry="28" fill="none" stroke="#4aa88a" stroke-width="0.8" opacity="0.5" stroke-dasharray="4 4"/>
+        <!-- Filaments -->
+        <path d="M130 10 Q110 25 95 45" stroke="#4a9a6a" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <path d="M140 5 Q118 22 102 42" stroke="#3a8a5a" stroke-width="0.8" fill="none" opacity="0.5"/>
+        <path d="M150 8 Q125 28 108 50" stroke="#2a7a4a" stroke-width="0.8" fill="none" opacity="0.4"/>
+        <!-- teal fronds -->
+        <path d="M80 30 Q65 20 55 30 Q50 40 58 50" stroke="#2a8a6a" stroke-width="1" fill="none" opacity="0.7"/>
+        <path d="M90 42 Q72 30 60 42 Q55 54 65 62" stroke="#2a8a6a" stroke-width="1" fill="none" opacity="0.7"/>
+        <!-- gold highlights -->
+        <path d="M130 15 Q108 35 92 58" stroke="#c9a84c" stroke-width="0.5" fill="none" opacity="0.4"/>
+        <path d="M118 28 Q98 50 84 74" stroke="#c9a84c" stroke-width="0.5" fill="none" opacity="0.3"/>
+      </svg>
+
+      <!-- Peacock feather bottom-left -->
+      <svg class="peacock-bottom-left" viewBox="0 0 140 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 200 Q30 165 45 130 Q60 95 75 65 Q90 35 100 0" stroke="#2d6e4e" stroke-width="3" fill="none"/>
+        <path d="M15 180 Q35 160 55 145 Q75 130 90 108" stroke="#1a5e3e" stroke-width="1.5" fill="none" opacity="0.8"/>
+        <path d="M18 162 Q38 142 60 128 Q82 114 95 90" stroke="#2d7a55" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <path d="M22 142 Q42 122 65 110 Q88 98 100 74" stroke="#2d7a55" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <path d="M28 120 Q48 100 72 90 Q96 80 108 58" stroke="#3d8a65" stroke-width="1.2" fill="none" opacity="0.6"/>
+        <!-- Eye -->
+        <ellipse cx="72" cy="95" rx="20" ry="26" fill="none" stroke="#c9a84c" stroke-width="1.5" opacity="0.9"/>
+        <ellipse cx="72" cy="95" rx="14" ry="18" fill="none" stroke="#1a3a8a" stroke-width="2" opacity="0.8"/>
+        <ellipse cx="72" cy="95" rx="9" ry="12" fill="#0a1f5a" opacity="0.9"/>
+        <ellipse cx="72" cy="95" rx="5" ry="7" fill="#1a2d8a"/>
+        <ellipse cx="72" cy="95" rx="3" ry="4" fill="#0d1a4a"/>
+        <circle cx="72" cy="95" r="2" fill="#2244aa" opacity="0.7"/>
+        <ellipse cx="72" cy="95" rx="20" ry="26" fill="none" stroke="#4aa88a" stroke-width="0.8" opacity="0.5" stroke-dasharray="4 4"/>
+        <path d="M10 188 Q30 168 52 155" stroke="#4a9a6a" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <path d="M8 175 Q30 155 54 142" stroke="#c9a84c" stroke-width="0.5" fill="none" opacity="0.35"/>
+      </svg>
+
+      <!-- HEADER -->
+      <div class="header-section">
+        <span class="together-text">Together with their families,</span>
+
+        <div class="groom-name"><span>U.BALAGANESH</span></div>
+
+        <span class="weds-text">Weds</span>
+
+        <div class="bride-name"><span>R.GOPIKA</span></div>
+      </div>
+
+      <!-- DIVIDER -->
+      <div class="gold-divider">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="diamond" style="width:5px;height:5px;margin:0 2px;background:var(--gold-light)"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+
+      <!-- LOTUS DOTS -->
+      <div class="lotus-row">
+        <div class="lotus-dot"></div>
+        <div class="lotus-dot"></div>
+        <div class="lotus-dot large"></div>
+        <div class="lotus-dot"></div>
+        <div class="lotus-dot large"></div>
+        <div class="lotus-dot"></div>
+        <div class="lotus-dot large"></div>
+        <div class="lotus-dot"></div>
+        <div class="lotus-dot"></div>
+      </div>
+
+      <!-- INVITE TEXT -->
+      <div class="invite-text">
+        <p>joyfully invite you to share<br>in the celebration of their wedding</p>
+      </div>
+
+      <!-- DATE CARD -->
+      <div class="date-section">
+        <div class="date-card">
+          <div class="date-col">
+            <div class="day-name">monday</div>
+            <div class="time-text">9.30 am – 10.30am</div>
+          </div>
+          <div class="date-number">6</div>
+          <div class="date-col">
+            <div class="month-text">APRIL</div>
+            <div class="year-text">2026</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VENUE -->
+      <div class="venue-section">
+        <div class="venue-label">Venue</div>
+        <div class="venue-name">Sri Ram Wedding Mahal</div>
+        <div class="venue-place">Kattumavadi</div>
+      </div>
+
+      <!-- WELCOME BAND -->
+      <div class="welcome-band">
+        <div class="welcome-main">WELCOME</div>
+        <div class="welcome-sub">ALL FRIENDS AND FAMILY</div>
+      </div>
+
+      <!-- BLESSINGS -->
+      <div class="blessings-section">
+        <div class="blessings-text">
+          Your gracious presence and blessings<br>
+          will make our day more special
+        </div>
+        <span class="with-love">With love</span>
+      </div>
+
+      <!-- DIVIDER 2 -->
+      <div class="gold-divider" style="opacity:0;animation:fadeIn 1s ease 2.5s forwards;">
+        <div class="line"></div>
+        <div class="diamond"></div>
+        <div class="line"></div>
+      </div>
+
+      <!-- SIGNATURE -->
+      <div class="signature-section">
+        <div class="signature-names">Balaganesh &amp; Gopika</div>
+      </div>
+
+    </div><!-- inner-frame -->
+  </div><!-- outer-frame -->
+</div><!-- invitation-wrapper -->
+
+<script>
+  // Floating particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${Math.random() * 3 + 1}px;
+      height: ${Math.random() * 3 + 1}px;
+      animation-duration: ${Math.random() * 15 + 10}s;
+      animation-delay: ${Math.random() * 10}s;
+    `;
+    container.appendChild(p);
+  }
+
+  // Tap sparkle
+  document.addEventListener('click', function(e) {
+    for (let i = 0; i < 6; i++) {
+      const spark = document.createElement('div');
+      spark.className = 'sparkle';
+      const size = Math.random() * 10 + 6;
+      const angle = Math.random() * 360;
+      const dist = Math.random() * 40 + 10;
+      spark.style.cssText = `
+        left: ${e.clientX + Math.cos(angle) * dist}px;
+        top: ${e.clientY + Math.sin(angle) * dist}px;
+        width: ${size}px;
+        height: ${size}px;
+        position: fixed;
+      `;
+      spark.innerHTML = `<svg viewBox="0 0 20 20" width="${size}" height="${size}"><polygon points="10,1 12,8 19,8 13,12 15,19 10,15 5,19 7,12 1,8 8,8" fill="#c9a84c" opacity="0.9"/></svg>`;
+      document.body.appendChild(spark);
+      setTimeout(() => spark.remove(), 1500);
+    }
+  });
+</script>
+</body>
+</html>
